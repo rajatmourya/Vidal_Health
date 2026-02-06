@@ -1,0 +1,46 @@
+
+package com.rajat.vidal.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/employees")
+public class EmployeeController {
+
+    private static final Map<String, Map<String, Object>> STORE = new ConcurrentHashMap<>();
+
+    @PostMapping
+    public ResponseEntity<Map<String, Object>> createEmployee(@RequestBody Map<String, Object> payload) {
+        Map<String, Object> response = new HashMap<>(payload);
+        String id = UUID.randomUUID().toString();
+        response.put("id", id);
+        response.put("status", "created");
+        STORE.put(id, response);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Map<String, Object>>> listEmployees() {
+        return ResponseEntity.ok(new ArrayList<>(STORE.values()));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Map<String, Object>> getEmployee(@PathVariable String id) {
+        Map<String, Object> item = STORE.get(id);
+        if (item == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.ok(item);
+    }
+}
+package com.rajat.vidal.controller;
+
+public class EmployeeController {
+
+}

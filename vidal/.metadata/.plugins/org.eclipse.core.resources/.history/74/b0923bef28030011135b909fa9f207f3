@@ -1,0 +1,25 @@
+package com.cdac.rajat.vidal.controller;
+
+import com.cdac.rajat.vidaltest.vidal.dto.DepartmentSalaryStatsDTO;
+import com.cdac.rajat.vidaltest.vidal.service.PaymentService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/departments")
+public class DepartmentController {
+
+    private final PaymentService paymentService;
+
+    public DepartmentController(PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+
+    @GetMapping("/salary-summary")
+    public List<DepartmentSalaryStatsDTO> getDepartmentSalarySummary() {
+        return paymentService.getDepartmentWiseStats();
+    }
+}

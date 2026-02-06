@@ -1,0 +1,28 @@
+package com.rajat.vidal.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@AllArgsConstructor
+@Getter
+public class DepartmentSalaryStatsDTO {
+    private final String departmentName;
+    private final Double averageAge;
+    private final String employeeList;
+	public String getDepartmentName() {
+		return departmentName;
+	}
+	public Double getAverageAge() {
+		return averageAge;
+	}
+	public String getEmployeeList() {
+		return employeeList;
+	}
+	public DepartmentSalaryStatsDTO(String departmentName, Double averageAge, String employeeList) {
+		super();
+		this.departmentName = departmentName;
+		this.averageAge = averageAge;
+		this.employeeList = employeeList;
+	}
+    
+}

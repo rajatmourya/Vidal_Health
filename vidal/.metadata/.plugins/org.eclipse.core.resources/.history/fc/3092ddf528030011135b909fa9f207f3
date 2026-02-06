@@ -1,0 +1,12 @@
+package com.cdac.rajat.vidaltest.vidal.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@AllArgsConstructor
+@Getter
+public class DepartmentSalaryStatsDTO {
+    private final String departmentName;
+    private final Double averageAge;
+    private final String employeeList;
+}

@@ -1,0 +1,26 @@
+package com.rajat.vidal.controller;
+
+import com.rajat.vidal.dto.DepartmentSalaryStatsDTO;
+import com.rajat.vidal.service.PaymentService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/departments")
+public class DepartmentController {
+
+    private final PaymentService paymentService;
+
+    public DepartmentController(PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+
+    @GetMapping("/salary-summary")
+    public ResponseEntity<List<DepartmentSalaryStatsDTO>> getDepartmentSalarySummary() {
+        return ResponseEntity.ok(paymentService.getDepartmentWiseStats());
+    }
+}
